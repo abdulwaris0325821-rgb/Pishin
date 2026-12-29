@@ -1,0 +1,6 @@
+{
+  "name": "Pishin Fruit Market Online",
+  "description": "Online fruit marketplace for Pishin, Balochistan with Firebase Auth & Firestore, WhatsApp automated alerts, daily market rates, QR code invoices, PDF/Excel reports, product compare, farmer profiles, price history, anti-fraud guard, and backup/restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

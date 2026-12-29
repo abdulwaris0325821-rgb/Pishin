@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile and role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["buyer", "farmer", "admin"] },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "verified", "createdAt", "updatedAt"]
+    },
+    "Farmer": {
+      "title": "Farmer",
+      "description": "Public orchard and farmer profile directory entry in Pishin, Balochistan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "orchardName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "yearsActive": { "type": "number" },
+        "whatsapp": { "type": "string", "minLength": 7, "maxLength": 32 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "verified": { "type": "boolean" },
+        "trustScore": { "type": "number" },
+        "rating": { "type": "number" },
+        "totalSales": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 600 },
+        "bioEn": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "nameEn", "orchardName", "village", "whatsapp", "verified", "createdAt", "updatedAt"]
+    },
+    "Fruit": {
+      "title": "Fruit",
+      "description": "Fruit listing with stock alerts, expiry tracking, nutrition facts, and price history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "farmerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "farmerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["apples", "grapes", "pomegranates", "stone_fruits", "dry_fruits"] },
+        "variety": { "type": "string", "maxLength": 80 },
+        "village": { "type": "string", "maxLength": 100 },
+        "pricePerKg": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "stockKg": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "harvestDate": { "type": "string", "maxLength": 32 },
+        "expiryDate": { "type": "string", "maxLength": 32 },
+        "grade": { "type": "string", "enum": ["A+", "A", "B"] },
+        "featured": { "type": "boolean" },
+        "verified": { "type": "boolean" },
+        "fraudFlagCount": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "storageTips": { "type": "string", "maxLength": 400 },
+        "storageTipsEn": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "farmerId", "farmerName", "name", "nameEn", "category", "pricePerKg", "wholesalePrice", "stockKg", "lowStockThreshold", "expiryDate", "grade", "featured", "verified", "createdAt", "updatedAt"]
+    },
+    "MarketRate": {
+      "title": "MarketRate",
+      "description": "Daily Pishin Fruit Market wholesale and retail price board entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fruitId": { "type": "string", "maxLength": 128 },
+        "fruitName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "fruitNameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "minPrice": { "type": "number" },
+        "maxPrice": { "type": "number" },
+        "modalPrice": { "type": "number" },
+        "prevPrice": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "fruitName", "fruitNameEn", "minPrice", "maxPrice", "modalPrice", "prevPrice", "unit", "date", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with QR Code verifiable invoice metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "buyerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "buyerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "buyerPhone": { "type": "string", "minLength": 7, "maxLength": 32 },
+        "buyerAddress": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "easypaisa", "jazzcash", "bank"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "dispatched", "delivered", "cancelled"] },
+        "qrPayload": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "invoiceNumber", "buyerUid", "buyerName", "buyerPhone", "buyerAddress", "subtotal", "deliveryFee", "total", "paymentMethod", "status", "qrPayload", "createdAt", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Contact, complaint, and anti-fraud report ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ticketNumber": { "type": "string", "maxLength": 64 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reporterPhone": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["quality", "fraud", "delivery", "price", "contact"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ticketNumber", "reporterUid", "reporterName", "type", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents isolated per authenticated owner or admin."
+    },
+    "/farmers/{farmerId}": {
+      "schema": { "$ref": "#/entities/Farmer" },
+      "description": "Public Pishin orchard farmer profiles."
+    },
+    "/fruits/{fruitId}": {
+      "schema": { "$ref": "#/entities/Fruit" },
+      "description": "Public Pishin Fruit Market product catalog."
+    },
+    "/marketRates/{rateId}": {
+      "schema": { "$ref": "#/entities/MarketRate" },
+      "description": "Public daily wholesale and retail market rates."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders and verifiable QR invoices."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Private contact, complaint, and fraud report tickets."
+    }
+  }
+}
